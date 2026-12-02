@@ -9,6 +9,7 @@ import android.webkit.WebViewClient;
 import android.content.Intent;
 import android.net.Uri;
 import android.widget.Toast;
+import android.graphics.Color;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -22,7 +23,13 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().setStatusBarColor(Color.BLACK);
+        getWindow().setNavigationBarColor(Color.BLACK);
         webView=new WebView(this);
+        int statusId=getResources().getIdentifier("status_bar_height","dimen","android");
+        int top=statusId>0?getResources().getDimensionPixelSize(statusId):0;
+        webView.setPadding(0,top,0,0);
+        webView.setClipToPadding(false);
         setContentView(webView);
         webView.setBackgroundColor(0xFF070707);
         webView.getSettings().setJavaScriptEnabled(true);
